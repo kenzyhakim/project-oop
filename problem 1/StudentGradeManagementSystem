@@ -1,0 +1,113 @@
+package student.grade.management.system;
+
+import java.util.Scanner;
+
+public class StudentGradeManagementSystem {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        StudentManager manager = new StudentManager();
+        int choice;
+
+        System.out.println("========== Student Grade Management ==========");
+        System.out.println("1. Add new student");
+        System.out.println("2. Enter grades for a student");
+        System.out.println("3. Calculate averages for all students");
+        System.out.println("4. Display all students");
+        System.out.println("5. Search for a student by ID");
+        System.out.println("0. Exit");
+
+        do {
+            System.out.print("Choose an option: ");
+            while (!input.hasNextInt()) {
+                System.out.print("Invalid input. Please enter a number: ");
+                input.next();
+            }
+            choice = input.nextInt();
+            input.nextLine();
+
+            switch (choice) {
+                case 1:
+                    System.out.print("Enter Student ID: ");
+                    while (!input.hasNextInt()) {
+                        System.out.print("Invalid ID. Enter an integer: ");
+                        input.next();
+                    }
+                    int id = input.nextInt();
+                    input.nextLine();
+
+                    String name;
+                    do {
+                        System.out.print("Enter Student Name: ");
+                        name = input.nextLine().trim();
+                        if (name.isEmpty()) {
+                            System.out.println("Name cannot be empty.");
+                        }
+                    } while (name.isEmpty());
+
+                    int numOfSubjects;
+                    do {
+                        System.out.print("Enter number of subjects: ");
+                        while (!input.hasNextInt()) {
+                            System.out.print("Invalid number. Enter an integer: ");
+                            input.next();
+                        }
+                        numOfSubjects = input.nextInt();
+                        input.nextLine();
+                        if (numOfSubjects <= 0) {
+                            System.out.println("Number of subjects must be greater than 0.");
+                        }
+                    } while (numOfSubjects <= 0);
+
+                    manager.addStudent(id, name, numOfSubjects);
+                    System.out.println("========== Student Grade Management ==========");
+                    break;
+
+                case 2:
+                    System.out.print("Enter Student ID to add grades: ");
+                    while (!input.hasNextInt()) {
+                        System.out.print("Invalid ID. Enter an integer: ");
+                        input.next();
+                    }
+                    int gradeId = input.nextInt();
+                    input.nextLine();
+
+                    manager.enterGrades(gradeId, input);
+                    System.out.println("========== Student Grade Management ==========");
+                    break;
+
+                case 3:
+                    manager.calculateAllAverages();
+                    System.out.println("========== Student Grade Management ==========");
+                    break;
+
+                case 4:
+                    manager.displayAllStudents();
+                    System.out.println("========== Student Grade Management ==========");
+                    break;
+
+                case 5:
+                    System.out.print("Enter Student ID to search: ");
+                    while (!input.hasNextInt()) {
+                        System.out.print("Invalid ID. Enter an integer: ");
+                        input.next();
+                    }
+                    int searchId = input.nextInt();
+                    input.nextLine();
+
+                    manager.searchAndDisplay(searchId);
+                    System.out.println("========== Student Grade Management ==========");
+                    break;
+
+                case 0:
+                    System.out.println("Exiting program... Goodbye!");
+                    break;
+
+                default:
+                    System.out.println("Invalid choice. Please enter a number between 0 and 5.");
+                    System.out.println("========== Student Grade Management ==========");
+            }
+        } while (choice != 0);
+
+        input.close();
+    }
+}
