@@ -1,0 +1,116 @@
+package vehicle.rental.system;
+
+public class RentalManager {
+    private static Vehicle[] vehicles = new Vehicle[100];
+    private static Customer[] customers = new Customer[100];
+    private static int vehicleCount = 0;
+    private static int customerCount = 0;
+    private static int totalRentals = 0;
+
+    public static Vehicle findVehicle(String id) {
+        for (int i = 0; i < vehicleCount; i++) {
+            if (vehicles[i].getId().equalsIgnoreCase(id)) {
+                return vehicles[i];
+            }
+        }
+        return null;
+    }
+
+    public static Customer findCustomer(String id) {
+        for (int i = 0; i < customerCount; i++) {
+            if (customers[i].getCustomerId().equalsIgnoreCase(id)) {
+                return customers[i];
+            }
+        }
+        return null;
+    }
+
+    public static boolean addVehicle(Vehicle v) {
+        if (vehicleCount >= vehicles.length) {
+            System.out.println("Error: Vehicle storage is full.");
+            return false;
+        }
+        if (findVehicle(v.getId()) != null) {
+            System.out.println("Error: Vehicle ID " + v.getId() + " already exists.");
+            return false;
+        }
+        vehicles[vehicleCount] = v;
+        vehicleCount++;
+        return true;
+    }
+
+    public static boolean addCustomer(Customer c) {
+        if (customerCount >= customers.length) {
+            System.out.println("Error: Customer storage is full.");
+            return false;
+        }
+        if (findCustomer(c.getCustomerId()) != null) {
+            System.out.println("Error: Customer ID " + c.getCustomerId() + " already exists.");
+            return false;
+        }
+        customers[customerCount] = c;
+        customerCount++;
+        return true;
+    }
+
+    public static void listVehicles() {
+        System.out.println("--- Vehicle List ---");
+        if (vehicleCount == 0) {
+            System.out.println("No vehicles registered.");
+            return;
+        }
+        for (int i = 0; i < vehicleCount; i++) {
+            System.out.println(vehicles[i]);
+        }
+    }
+
+    public static void listCustomers() {
+        System.out.println("--- Customer List ---");
+        if (customerCount == 0) {
+            System.out.println("No customers registered.");
+            return;
+        }
+        for (int i = 0; i < customerCount; i++) {
+            System.out.println(customers[i]);
+        }
+    }
+
+    public static void rentVehicle(String id, String customerId, int days) {
+        Vehicle v = findVehicle(id);
+        if (v == null) {
+            System.out.println("Error: Vehicle " + id + " not found.");
+            return;
+        }
+        if (v.isRented()) {
+            System.out.println("Error: Vehicle " + v.getId() + " is already rented by customer "
+                    + v.getRentedBy().getCustomerId() + ".");
+            return;
+        }
+
+        Customer c = findCustomer(customerId);
+        if (c == null) {
+            System.out.println("Error: Customer " + customerId + " not found.");
+            return;
+        }
+        if (days <= 0) {
+            System.out.println("Error: Number of days must be greater than 0.");
+            return;
+        }
+
+        v.rent(days, c);
+        totalRentals++;
+    }
+
+    public static void returnVehicle(String id) {
+        Vehicle v = findVehicle(id);
+        if (v == null) {
+            System.out.println("Error: Vehicle " + id + " not found.");
+            return;
+        }
+        v.returnVehicle();
+    }
+
+    public static int getTotalRentals() {
+        return totalRentals;
+    }
+} 
