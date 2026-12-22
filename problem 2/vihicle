@@ -1,0 +1,94 @@
+package vehicle.rental.system;
+
+public abstract class Vehicle implements Rentable {
+    private String Id;
+    private String model;
+    private double basePrice;
+    private boolean rented;
+    private Customer rentedBy;
+
+    public Vehicle(String Id, String model, double basePrice) {
+        this.Id = Id;
+        this.model = model;
+        this.basePrice = basePrice;
+        this.rented = false;
+        this.rentedBy = null;
+    }
+
+   
+    public String getId() {
+        return Id;
+    }
+
+    public String getModel() {
+        return model;
+    }
+
+    public double getBasePrice() {
+        return basePrice;
+    }
+
+    public boolean isRented() {
+        return rented;
+    }
+
+    public Customer getRentedBy() {
+        return rentedBy;
+    }
+
+    public void setId(String Id) {
+        
+            this.Id = Id;
+        }
+   
+
+    public void setModel(String model) {
+            this.model = model;
+    }
+
+    public void setBasePrice(double basePrice) {
+        if (basePrice > 0) {
+            this.basePrice = basePrice; 
+        }
+    }
+
+    public void setRented(boolean rented) {
+        this.rented = rented;
+    }
+
+    
+    public abstract double calculatePrice(int days);
+
+    @Override
+    public void rent(int days, Customer c) {
+        if (this.rented) {
+            System.out.println("Error: Vehicle " + Id + " is already rented by customer " + rentedBy.getCustomerId() + ".");
+            return;
+        }
+        if (c == null || days <= 0) {
+            System.out.println("Error: Invalid customer or rental days.");
+            return;
+        }
+        setRented(true);
+        this.rentedBy = c;
+        double totalPrice = calculatePrice(days);
+        System.out.println("Vehicle " + Id + " rented successfully to " + c.getName() + ".");
+        System.out.println("Total Price = " + totalPrice);
+    }
+
+    @Override
+    public void returnVehicle() { 
+        if (!this.rented) {
+            System.out.println("Error: Vehicle " + Id + " is not currently rented.");
+            return;
+        }
+        setRented(false);
+        this.rentedBy = null;
+        System.out.println("Vehicle " + Id + " returned successfully.");
+    }
+
+    @Override
+    public String toString() {
+        return "ID: " + Id + " | Model: " + model + " | Price/Day: " + basePrice + " | Rented: " + rented;
+    }
+} 
