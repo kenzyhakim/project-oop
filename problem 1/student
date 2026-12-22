@@ -1,0 +1,99 @@
+package student.grade.management.system;
+
+public class Student {
+    private int id;
+    private String name;
+    private int numOfSubjects;
+    private double[] grades;
+    private double average;
+    private char letterGrade;
+    
+    public Student(int id, String name, int numOfSubjects){
+        this.id = id;
+        this.name = name;
+        this.numOfSubjects = numOfSubjects;
+        this.grades = new double[numOfSubjects];
+        this.average = 0.0; 
+        this.letterGrade = 'F';
+                
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public int getNumOfSubjects() {
+        return numOfSubjects;
+    }
+
+    public void setNumOfSubjects(int numOfSubjects) {
+        this.numOfSubjects = numOfSubjects;
+    }
+
+    public double[] getGrades() {
+        return grades;
+    }
+
+    public void setGrades(double[] inputGrades) {
+        for (int i = 0; i < numOfSubjects; i++) {
+            this.grades[i] = inputGrades[i];
+        }
+    }
+    public double getAverage() {
+        return average;
+    }
+
+    public void setAverage(double average) {
+        this.average = average;
+    }
+
+    public char getLetterGrade() {
+        return letterGrade;
+    }
+
+    public void setLetterGrade(char letterGrade) {
+        this.letterGrade = letterGrade;
+    }
+public void calculateAverage() {
+        double sum = 0;
+        for (int i = 0; i < numOfSubjects; i++) {
+            sum += grades[i];
+        }
+        this.average = sum / numOfSubjects;
+        determineLetterGrade();
+    }
+    
+    public void determineLetterGrade() {
+        if (average >= 90) {
+            letterGrade = 'A';
+        } else if (average >= 80) {
+            letterGrade = 'B';
+        } else if (average >= 70) {
+            letterGrade = 'C';
+        } else if (average >= 60) {
+            letterGrade = 'D';
+        } else {
+            letterGrade = 'F';
+        }
+    }
+
+    public void displayInfo() {
+        System.out.println("ID: " + id);
+        System.out.println("Name: " + name);
+        System.out.printf("Average: %.2f%n", average);
+        System.out.println("Letter Grade: " + letterGrade);
+    }
+  
+}
